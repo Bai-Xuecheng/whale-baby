@@ -1,4 +1,5 @@
 """从仓库根目录执行 python3 -B docs/evaluations/L02/test_activities.py。只用标准库。"""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -135,7 +136,8 @@ class ActivitiesTests(unittest.TestCase):
 
         record_template = ROOT / "docs/evaluations/L02/records/dual-platform-records.json"
         self.assertTrue(record_template.is_file())
-        self.assertIn('"status": "待测"', record_template.read_text(encoding="utf-8"))
+        record_data = json.loads(record_template.read_text(encoding="utf-8"))
+        self.assertEqual(record_data.get("recordShape", {}).get("status"), "待测")
 
 
 if __name__ == "__main__":
